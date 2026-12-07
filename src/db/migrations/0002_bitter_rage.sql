@@ -1,0 +1,2 @@
+ALTER TABLE "product_variants" ADD COLUMN "price" integer;--> statement-breakpoint
+ALTER TABLE "product_variants" ADD CONSTRAINT "product_variants_price_check" CHECK ("product_variants"."price" IS NULL OR "product_variants"."price" >= 1);
