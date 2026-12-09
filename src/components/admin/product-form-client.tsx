@@ -665,7 +665,7 @@ export function ProductFormClient({
               <CardHeader>
                 <CardTitle className="text-lg">Gambar Produk</CardTitle>
                 <CardDescription>
-                  Diunggah ke Bunny Storage. Format JPG, PNG, atau WEBP maksimal 2 MB.
+                  Format JPG, PNG, atau WEBP maksimal 2 MB.
                 </CardDescription>
               </CardHeader>
               <CardContent className="space-y-4">

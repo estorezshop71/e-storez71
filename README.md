@@ -55,10 +55,11 @@ Daftar variabel pada `.env.example`:
 | `GMAIL_CLIENT_SECRET` | OAuth Client Secret Google Cloud Console untuk Gmail API. |
 | `GMAIL_REFRESH_TOKEN` | Refresh token OAuth akun Gmail pengirim notifikasi. |
 | `RESEND_API_KEY` | API key Resend (opsional jika tidak memakai Gmail API). |
-| `BUNNY_STORAGE_ZONE` | Nama Storage Zone Bunny untuk penyimpanan gambar produk. |
-| `BUNNY_STORAGE_ACCESS_KEY` | Password / Access Key Storage Zone Bunny. |
-| `BUNNY_STORAGE_REGION` | Kode region Bunny Storage (`de` untuk default Frankfurt, atau kode region lain). |
-| `BUNNY_CDN_URL` | Hostname Pull Zone Bunny CDN untuk menayangkan gambar produk. |
+| `BLOB_READ_WRITE_TOKEN` | Token Vercel Blob untuk unggah dan penayangan gambar produk. |
+| `BUNNY_STORAGE_ZONE` | *(Opsional)* Nama Storage Zone Bunny jika memakai Bunny CDN. |
+| `BUNNY_STORAGE_ACCESS_KEY` | *(Opsional)* Password / Access Key Storage Zone Bunny. |
+| `BUNNY_STORAGE_REGION` | *(Opsional)* Kode region Bunny Storage. |
+| `BUNNY_CDN_URL` | *(Opsional)* Hostname Pull Zone Bunny CDN. |
 | `SEED_ADMIN_EMAIL` | Email akun admin pertama yang dibuat oleh `npm run db:seed`. |
 | `SEED_ADMIN_PASSWORD` | Kata sandi akun admin pertama (minimal 8 karakter) untuk `npm run db:seed`. |
 

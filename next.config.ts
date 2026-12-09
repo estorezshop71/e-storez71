@@ -3,6 +3,14 @@ import type { NextConfig } from "next";
 const remotePatterns: NonNullable<NextConfig["images"]>["remotePatterns"] = [
   {
     protocol: "https",
+    hostname: "**.public.blob.vercel-storage.com",
+  },
+  {
+    protocol: "https",
+    hostname: "**.blob.vercel-storage.com",
+  },
+  {
+    protocol: "https",
     hostname: "**.b-cdn.net",
   },
 ];

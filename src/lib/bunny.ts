@@ -1,4 +1,5 @@
 import crypto from "node:crypto";
+import { put } from "@vercel/blob";
 
 const ALLOWED_MIME_TYPES: Record<string, string> = {
   "image/jpeg": "jpg",
@@ -8,19 +9,19 @@ const ALLOWED_MIME_TYPES: Record<string, string> = {
 
 const MAX_IMAGE_BYTES = 2 * 1024 * 1024;
 
-export interface BunnyUploadResult {
+export interface ImageUploadResult {
   ok: true;
   url: string;
 }
 
-export interface BunnyUploadError {
+export interface ImageUploadError {
   ok: false;
   error: string;
 }
 
-export async function uploadProductImageToBunny(
+export async function uploadProductImage(
   file: File
-): Promise<BunnyUploadResult | BunnyUploadError> {
+): Promise<ImageUploadResult | ImageUploadError> {
   const extension = ALLOWED_MIME_TYPES[file.type];
   if (!extension) {
     return { ok: false, error: "Format gambar harus JPG, PNG, atau WEBP." };
@@ -28,6 +29,29 @@ export async function uploadProductImageToBunny(
 
   if (file.size <= 0 || file.size > MAX_IMAGE_BYTES) {
     return { ok: false, error: "Ukuran gambar maksimal 2 MB." };
+  }
+
+  const blobToken = process.env.BLOB_READ_WRITE_TOKEN?.trim();
+  const fileName = `products/${Date.now()}-${crypto.randomBytes(6).toString("hex")}.${extension}`;
+
+  if (blobToken) {
+    try {
+      const buffer = Buffer.from(await file.arrayBuffer());
+      const blob = await put(fileName, buffer, {
+        access: "public",
+        contentType: file.type,
+        addRandomSuffix: true,
+        token: blobToken,
+      });
+
+      return { ok: true, url: blob.url };
+    } catch (error: unknown) {
+      console.error("Vercel Blob upload error:", error);
+      return {
+        ok: false,
+        error: "Gagal mengunggah gambar produk ke Vercel Blob. Coba lagi.",
+      };
+    }
   }
 
   const storageZone = process.env.BUNNY_STORAGE_ZONE?.trim();
@@ -39,12 +63,11 @@ export async function uploadProductImageToBunny(
     return {
       ok: false,
       error:
-        "Konfigurasi Bunny Storage belum lengkap di server. Simpan produk tanpa gambar atau lengkapi variabel Bunny di .env.",
+        "Konfigurasi penyimpanan gambar (BLOB_READ_WRITE_TOKEN atau Bunny) belum lengkap di server.",
     };
   }
 
   const hostPrefix = region && region !== "de" ? `${region}.` : "";
-  const fileName = `products/${Date.now()}-${crypto.randomBytes(6).toString("hex")}.${extension}`;
   const uploadUrl = `https://${hostPrefix}storage.bunnycdn.com/${encodeURIComponent(storageZone)}/${fileName}`;
 
   try {
@@ -80,3 +103,5 @@ export async function uploadProductImageToBunny(
     };
   }
 }
+
+export const uploadProductImageToBunny = uploadProductImage;
