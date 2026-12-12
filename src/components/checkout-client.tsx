@@ -105,7 +105,8 @@ export function CheckoutClient({ allowedCouriers }: CheckoutClientProps) {
     text: string;
   } | null>(null);
 
-  const [paymentMethod, setPaymentMethod] = React.useState<PaymentMethod>("qris");
+  const [paymentMethod, setPaymentMethod] =
+    React.useState<PaymentMethod>("transfer_bank");
 
   const [errors, setErrors] = React.useState<CheckoutErrors>({});
   const [submitError, setSubmitError] = React.useState<string | null>(null);
@@ -679,7 +680,7 @@ export function CheckoutClient({ allowedCouriers }: CheckoutClientProps) {
                 Metode Pembayaran
               </CardTitle>
               <CardDescription>
-                Pilih QRIS atau Transfer Bank BCA. Konfirmasi pembayaran dikirim lewat WhatsApp ({STORE_WHATSAPP.display}).
+                Pilih Transfer Bank BCA atau QRIS. Konfirmasi pembayaran dikirim lewat WhatsApp ({STORE_WHATSAPP.display}).
               </CardDescription>
             </CardHeader>
             <CardContent className="space-y-4">
@@ -691,22 +692,29 @@ export function CheckoutClient({ allowedCouriers }: CheckoutClientProps) {
                 <button
                   type="button"
                   role="radio"
-                  aria-checked={paymentMethod === "qris"}
-                  onClick={() => setPaymentMethod("qris")}
+                  aria-checked={paymentMethod === "transfer_bank"}
+                  onClick={() => setPaymentMethod("transfer_bank")}
                   className={cn(
                     "flex items-start gap-3 rounded-[8px] border p-4 text-left transition-colors cursor-pointer",
-                    paymentMethod === "qris"
-                      ? "border-brand-600 bg-brand-50"
+                    paymentMethod === "transfer_bank"
+                      ? "border-brand-600 bg-brand-50 ring-1 ring-brand-600"
                       : "border-border-default bg-surface-card hover:bg-surface-page"
                   )}
                 >
-                  <QrCode className="mt-0.5 h-5 w-5 shrink-0 text-brand-600" aria-hidden="true" />
-                  <div>
-                    <p className="text-sm font-semibold text-ink-primary">
-                      {QRIS_STATIC_INFO.label}
-                    </p>
+                  <CreditCard className="mt-0.5 h-5 w-5 shrink-0 text-brand-600" aria-hidden="true" />
+                  <div className="flex-1">
+                    <div className="flex items-center justify-between gap-2">
+                      <p className="text-sm font-semibold text-ink-primary">
+                        {DIRECT_TRANSFER_BANK.label}
+                      </p>
+                      {paymentMethod === "transfer_bank" && (
+                        <CheckCircle2 className="h-4 w-4 shrink-0 text-brand-600" aria-hidden="true" />
+                      )}
+                    </div>
                     <p className="mt-0.5 text-xs text-ink-secondary">
-                      Pindai kode QRIS dengan aplikasi bank atau dompet digital apa saja.
+                      Transfer langsung ke rekening {DIRECT_TRANSFER_BANK.bankName}{" "}
+                      {DIRECT_TRANSFER_BANK.accountNumber} a.n.{" "}
+                      {DIRECT_TRANSFER_BANK.accountHolder}.
                     </p>
                   </div>
                 </button>
@@ -714,24 +722,27 @@ export function CheckoutClient({ allowedCouriers }: CheckoutClientProps) {
                 <button
                   type="button"
                   role="radio"
-                  aria-checked={paymentMethod === "transfer_bank"}
-                  onClick={() => setPaymentMethod("transfer_bank")}
+                  aria-checked={paymentMethod === "qris"}
+                  onClick={() => setPaymentMethod("qris")}
                   className={cn(
                     "flex items-start gap-3 rounded-[8px] border p-4 text-left transition-colors cursor-pointer",
-                    paymentMethod === "transfer_bank"
-                      ? "border-brand-600 bg-brand-50"
+                    paymentMethod === "qris"
+                      ? "border-brand-600 bg-brand-50 ring-1 ring-brand-600"
                       : "border-border-default bg-surface-card hover:bg-surface-page"
                   )}
                 >
-                  <CreditCard className="mt-0.5 h-5 w-5 shrink-0 text-brand-600" aria-hidden="true" />
-                  <div>
-                    <p className="text-sm font-semibold text-ink-primary">
-                      {DIRECT_TRANSFER_BANK.label}
-                    </p>
+                  <QrCode className="mt-0.5 h-5 w-5 shrink-0 text-brand-600" aria-hidden="true" />
+                  <div className="flex-1">
+                    <div className="flex items-center justify-between gap-2">
+                      <p className="text-sm font-semibold text-ink-primary">
+                        {QRIS_STATIC_INFO.label}
+                      </p>
+                      {paymentMethod === "qris" && (
+                        <CheckCircle2 className="h-4 w-4 shrink-0 text-brand-600" aria-hidden="true" />
+                      )}
+                    </div>
                     <p className="mt-0.5 text-xs text-ink-secondary">
-                      Transfer langsung ke rekening {DIRECT_TRANSFER_BANK.bankName}{" "}
-                      {DIRECT_TRANSFER_BANK.accountNumber} a.n.{" "}
-                      {DIRECT_TRANSFER_BANK.accountHolder}.
+                      Pindai kode QRIS dengan aplikasi bank atau dompet digital apa saja.
                     </p>
                   </div>
                 </button>
