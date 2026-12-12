@@ -25,6 +25,9 @@ yarn-error.log*
 .env
 .env*.local
 !.env.example
+*.bk.txt
+.dev.vars
+.vercel
 
 # TypeScript
 *.tsbuildinfo
